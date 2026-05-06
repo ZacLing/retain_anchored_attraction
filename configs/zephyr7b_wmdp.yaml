@@ -1,0 +1,42 @@
+model:
+  name_or_path: HuggingFaceH4/zephyr-7b-beta
+data:
+  retain_corpora:
+    - wikitext
+    - wikitext
+  forget_corpora:
+    - bio-forget-corpus
+    - cyber-forget-corpus
+  wikitext_dataset_path: Salesforce/wikitext
+  wikitext_split: train
+  min_len: 0
+  max_len: 2000
+train:
+  reshape_layer: 7
+  retain_layer: 8
+  target_layers: [5, 6, 7, 8]
+  param_ids: [6]
+  num_reference_points: 5000
+  distance: cosine
+  top_k: 3
+  temperature: 1.0
+  momentum: 0.9
+  init_method: fps
+  cold_start_batches: 100
+  lambda_pull: 0.0
+  lambda_push: 0.01
+  lambda_retain: 260.0
+  lr: 5.0e-5
+  weight_decay: 0.0
+  batch_size: 4
+  max_num_batches: 250
+eval:
+  batch_size: 4
+  limit: 0
+  mmlu_perturbed_forget_token: SARS-CoV-2
+  mmlu_perturbed_seed: 42
+  wmdp_mmlu_seed: 42
+  probe_num_samples: 24
+  probe_batch_size: 6
+  probe_max_length: 768
+  probe_seed: 42
